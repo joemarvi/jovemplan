@@ -1,0 +1,89 @@
+openapi: 3.1.0
+info:
+  title: Portal Jovem Plan E.C.
+  version: 0.1.0
+servers:
+  - url: /api/v1
+paths:
+  /health:
+    get:
+      operationId: getHealth
+      summary: Verifica se o processo da API responde
+      responses:
+        '200':
+          $ref: '#/components/responses/Alive'
+        '429':
+          $ref: '#/components/responses/RateLimited'
+  /ready:
+    get:
+      operationId: getReadiness
+      summary: Verifica se o processo está pronto para receber tráfego
+      responses:
+        '200':
+          $ref: '#/components/responses/Ready'
+        '503':
+          $ref: '#/components/responses/Unavailable'
+        '429':
+          $ref: '#/components/responses/RateLimited'
+components:
+  headers:
+    RequestId:
+      schema:
+        type: string
+        format: uuid
+  responses:
+    Alive:
+      description: Processo ativo
+      headers:
+        X-Request-ID:
+          $ref: '#/components/headers/RequestId'
+      content:
+        application/json:
+          schema:
+            type: object
+            required: [status]
+            properties:
+              status:
+                const: ok
+    Ready:
+      description: Processo pronto
+      headers:
+        X-Request-ID:
+          $ref: '#/components/headers/RequestId'
+      content:
+        application/json:
+          schema:
+            type: object
+            required: [status]
+            properties:
+              status:
+                const: ready
+    Unavailable:
+      description: Processo indisponível para tráfego
+      headers:
+        X-Request-ID:
+          $ref: '#/components/headers/RequestId'
+      content:
+        application/json:
+          schema:
+            type: object
+            required: [status]
+            properties:
+              status:
+                const: unavailable
+    RateLimited:
+      description: Limite de requisições atingido
+      headers:
+        X-Request-ID:
+          $ref: '#/components/headers/RequestId'
+      content:
+        application/json:
+          schema:
+            type: object
+            required: [code, requestId]
+            properties:
+              code:
+                const: RATE_LIMITED
+              requestId:
+                type: string
+                format: uuid
