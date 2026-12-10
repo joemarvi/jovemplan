@@ -32,7 +32,7 @@ O Nginx entrega o Angular e encaminha a API para `127.0.0.1:3000`. O backend usa
 
 ## Stack e arquitetura de API
 
-A proposta inicial fixa as linhas Node.js 24 LTS a partir de 24.15, Angular e CLI 22, TypeScript 6.0 e RxJS 7.4+, Express 5, Bootstrap 5 e npm. Fixar patches, validar compatibilidade do Angular ESLint, Prettier, Vitest, Supertest, Playwright, SDK Supabase, Zod, Helmet, Pino, rate limiting e Font Awesome na Fase 01. Fixar o runtime em `.nvmrc` e nos manifestos, com lockfile independente para cada app. [Compatibilidade Angular](https://angular.dev/reference/versions) · [Ciclo do Node.js](https://nodejs.org/en/about/previous-releases)
+A Fase 01 fixou Node.js 26.15.0 LTS, disponível no ambiente e compatível com Angular 22.3, atualizando a proposta inicial de Node.js 24. Os manifestos exigem esse runtime e os lockfiles registram as versões resolvidas por aplicação. O SDK Supabase será instalado na Fase 02. [Compatibilidade Angular](https://angular.dev/reference/versions) · [Ciclo do Node.js](https://nodejs.org/en/about/previous-releases)
 
 OpenAPI será o contrato de `/api/v1`. As famílias são `/public`, `/auth`, `/member` e `/admin`, além de `/health` (processo) e `/ready` (dependências essenciais). Listagens têm limite máximo e ordenação estável. Erros incluem código estável e Request ID com mensagens genéricas para falhas sensíveis. Mutações financeiras exigem chave de idempotência e rejeitam seu reúso com outra operação. Telemetria em Pino registra latência, status e Request ID com redação de dados sensíveis. Readiness, métricas operacionais e encerramento gracioso integram a implantação.
 

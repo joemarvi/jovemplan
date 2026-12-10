@@ -5,7 +5,7 @@ Estados: `PENDING`, `IN_PROGRESS`, `BLOCKED`, `DONE`. P0 cobre fundação, segur
 | Fase / ID | Prioridade | Estado | Backlog | Dependência e critério de aceite |
 | --- | --- | --- | --- | --- |
 | 00 / JP-00 | P0 | DONE | Diagnóstico, arquitetura, ERD, permissões, riscos, testes, Git e decisões | Documentação inicial revisada e registrada em commit local |
-| 01 / JP-01 | P0 | PENDING | Angular e Express, runtime, env, lint, Prettier, testes, health/readiness e CI | Autorização da Fase 01. Instalação reprodutível, lint, tipos, testes e builds passando. |
+| 01 / JP-01 | P0 | DONE | Angular e Express, runtime, env, lint, Prettier, testes, health/readiness e CI | Autorização da Fase 01. Instalação reprodutível, lint, tipos, testes e builds passando. |
 | 02 / JP-02 | P0 | PENDING | Supabase, migrations, Auth, RBAC, RLS, MFA, auditoria e provisionamento | Runner isolado. Testes de isolamento, privilégio, sessão e MFA aprovados. |
 | 03 / JP-03 | P1 | PENDING | Tokens, Bootstrap, fontes, marca textual, layouts, responsividade e logins | Navegação responsiva e acessível nos três ambientes. |
 | 04 / JP-04 | P1 | PENDING | Home e banners, páginas, notícias, elenco, calendário, competições, galeria, parceiros e contato | Leitura de dados reais publicados, estados vazios e envio protegido de contato. |
@@ -16,4 +16,4 @@ Estados: `PENDING`, `IN_PROGRESS`, `BLOCKED`, `DONE`. P0 cobre fundação, segur
 | 09 / JP-09 | P0 | PENDING | Nginx, Systemd, releases, logs, backup, restauração, rollback e runbooks | Ensaio isolado de implantação e recuperação. |
 | 10 / JP-10 | P0 | PENDING | Homologação, manuais, regressão, evidências e release | Aceite técnico, funcional e operacional. Implantação mediante autorização explícita. |
 
-A fundação técnica é a próxima etapa e aguarda autorização. As dependências de ambiente, dados e validação estão no [diagnóstico](docs/discovery.md). As verificações estão no [plano de testes](docs/quality/plano-de-testes.md).
+A Fase 02 prevê integração Supabase, banco e segurança. As dependências de ambiente, dados e validação estão no [diagnóstico](docs/discovery.md). As verificações estão no [plano de testes](docs/quality/plano-de-testes.md).
